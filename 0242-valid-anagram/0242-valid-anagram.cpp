@@ -1,15 +1,16 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        if(s.size()!=t.size()) return false;
         int n = s.size();
-        unordered_map<char, int>cnt;
-        for(int i = 0; i<n; i++){
-            cnt[s[i]-'a']++;
+        int m = t.size();
+        if(n!=m) return false;
+        unordered_map<char, int>mp;
+        for(char ch : s){
+            mp[ch]++;
         }
-        for(int i = 0; i<n; i++){
-            cnt[t[i]-'a']--;
-            if(cnt[t[i]-'a']<0) return false;
+        for(char ch : t){
+            mp[ch]--;
+            if(mp[ch]<0) return false;
         }
         return true;
     }
